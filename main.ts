@@ -68,6 +68,7 @@ info.onCountdownEnd(function () {
     }
 })
 info.onScore(10, function () {
+    game.splash("Are you ready?")
     info.startCountdown(3.5)
     level += 1
 })
@@ -114,27 +115,45 @@ controller.player2.onEvent(ControllerEvent.Connected, function () {
     controller.player2.moveSprite(mySprite2, 150, 150)
     mySprite2.setStayInScreen(true)
 })
+let TFWA = 0
 let mySprite2: Sprite = null
 let cheat_code = 0
 let mySprite3: Sprite = null
 let mySprite4: Sprite = null
-let pizza: Sprite = null
 let level = 0
+let pizza: Sprite = null
+game.setDialogTextColor(11)
 game.splash("Use Arrow keys to move")
+game.splash("Each 100 points, the time", "decreases by half a second")
 game.splash("Player 1, you are Blue")
 game.splash("Player 2, you are Red")
 game.splash("Player 3, you are Green")
 game.splash("Player 4, you are Purple")
-game.splash("To get a point touch the +1.")
-game.splash("To turn the timer off, Hold A")
-game.splash("To turn the timer on again, Hold B.")
-game.splash("If the timer runs out, you lose a life")
+game.splash("To get a point touch the", "+1")
+game.splash("If the timer runs out,", "You lose a life.")
+pizza = sprites.create(img`
+    2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
+    2 4 4 4 4 4 4 4 4 4 4 4 4 4 4 2 
+    2 4 5 5 5 5 5 5 5 5 5 5 5 5 4 2 
+    2 4 5 7 f 7 7 7 7 7 7 7 7 5 4 2 
+    2 4 5 f f 9 9 9 9 9 9 9 7 5 4 2 
+    2 4 f 7 f 6 6 6 6 6 6 f 7 5 4 2 
+    2 f 5 7 f 6 8 8 8 8 6 f 7 5 4 2 
+    2 4 5 7 f 6 8 a a 8 6 f 7 5 4 2 
+    2 4 5 7 f 6 8 a f f f f f f f 2 
+    2 4 5 7 f 6 8 8 8 8 6 f 7 5 4 2 
+    2 4 5 7 f 6 6 6 6 6 6 f 7 5 4 2 
+    2 4 5 7 f 9 9 9 9 9 9 f 7 5 4 2 
+    2 f f f f f f f 7 7 7 7 7 5 4 2 
+    2 4 5 5 5 5 5 5 5 5 5 5 5 5 4 2 
+    2 4 4 4 4 4 4 4 4 4 4 4 4 4 4 2 
+    2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
+    `, SpriteKind.Food)
 level = -1
 let mySprite = sprites.create(assets.image`Player 1`, SpriteKind.Player)
 controller.player1.moveSprite(mySprite, 150, 150)
 mySprite.setStayInScreen(true)
 info.setLife(5)
-game.setGameOverScoringType(game.ScoringType.HighScore)
 scene.setBackgroundImage(img`
     1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
     1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
@@ -257,27 +276,12 @@ scene.setBackgroundImage(img`
     1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
     1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
     `)
-pizza = sprites.create(img`
-    2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
-    2 4 4 4 4 4 4 4 4 4 4 4 4 4 4 2 
-    2 4 5 5 5 5 5 5 5 5 5 5 5 5 4 2 
-    2 4 5 7 f 7 7 7 7 7 7 7 7 5 4 2 
-    2 4 5 f f 9 9 9 9 9 9 9 7 5 4 2 
-    2 4 f 7 f 6 6 6 6 6 6 f 7 5 4 2 
-    2 f 5 7 f 6 8 8 8 8 6 f 7 5 4 2 
-    2 4 5 7 f 6 8 a a 8 6 f 7 5 4 2 
-    2 4 5 7 f 6 8 a f f f f f f f 2 
-    2 4 5 7 f 6 8 8 8 8 6 f 7 5 4 2 
-    2 4 5 7 f 6 6 6 6 6 6 f 7 5 4 2 
-    2 4 5 7 f 9 9 9 9 9 9 f 7 5 4 2 
-    2 f f f f f f f 7 7 7 7 7 5 4 2 
-    2 4 5 5 5 5 5 5 5 5 5 5 5 5 4 2 
-    2 4 4 4 4 4 4 4 4 4 4 4 4 4 4 2 
-    2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
-    `, SpriteKind.Food)
 pizza.setBounceOnWall(true)
 pizza.setPosition(randint(0, scene.screenWidth()), randint(0, scene.screenHeight()))
 effects.blizzard.startScreenEffect()
+forever(function () {
+    TFWA += 1
+})
 forever(function () {
     if (cheat_code == 1) {
         info.stopCountdown()
