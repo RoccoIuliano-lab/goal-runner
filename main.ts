@@ -70,27 +70,12 @@ info.onCountdownEnd(function () {
 info.onScore(10, function () {
     game.splash("Are you ready?")
     info.startCountdown(3.5)
-    level += 1
+    level = 0
 })
 info.onScore(100, function () {
     info.setLife(5)
     level = 1
     game.splash("LEVEL 1", "GOOD JOB!")
-})
-controller.B.onEvent(ControllerButtonEvent.Repeated, function () {
-    cheat_code = 0
-    if (level == 0) {
-        info.startCountdown(3.5)
-    } else if (level == 1) {
-        info.startCountdown(3)
-    } else if (level == 2) {
-        info.startCountdown(2.5)
-    } else if (level == 3) {
-        info.startCountdown(2)
-    }
-})
-controller.A.onEvent(ControllerButtonEvent.Repeated, function () {
-    cheat_code = 1
 })
 info.onScore(200, function () {
     info.setLife(5)
@@ -98,6 +83,7 @@ info.onScore(200, function () {
     game.splash("LEVEL 2", "GOOD JOB!")
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {
+    music.play(music.melodyPlayable(music.baDing), music.PlaybackMode.InBackground)
     info.changeScoreBy(1)
     pizza.setPosition(randint(0, scene.screenWidth()), randint(0, scene.screenHeight()))
     if (level == 0) {
@@ -115,14 +101,11 @@ controller.player2.onEvent(ControllerEvent.Connected, function () {
     controller.player2.moveSprite(mySprite2, 150, 150)
     mySprite2.setStayInScreen(true)
 })
-let TFWA = 0
 let mySprite2: Sprite = null
-let cheat_code = 0
 let mySprite3: Sprite = null
 let mySprite4: Sprite = null
 let level = 0
 let pizza: Sprite = null
-game.setDialogTextColor(11)
 game.splash("Use Arrow keys to move")
 game.splash("Each 100 points, the time", "decreases by half a second")
 game.splash("Player 1, you are Blue")
@@ -279,11 +262,3 @@ scene.setBackgroundImage(img`
 pizza.setBounceOnWall(true)
 pizza.setPosition(randint(0, scene.screenWidth()), randint(0, scene.screenHeight()))
 effects.blizzard.startScreenEffect()
-forever(function () {
-    TFWA += 1
-})
-forever(function () {
-    if (cheat_code == 1) {
-        info.stopCountdown()
-    }
-})
