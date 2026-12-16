@@ -120,6 +120,15 @@ let mySprite3: Sprite = null
 let mySprite4: Sprite = null
 let pizza: Sprite = null
 let level = 0
+game.splash("Use Arrow keys to move")
+game.splash("Player 1, you are Blue")
+game.splash("Player 2, you are Red")
+game.splash("Player 3, you are Green")
+game.splash("Player 4, you are Purple")
+game.splash("To get a point touch the +1.")
+game.splash("To turn the timer off, Hold A")
+game.splash("To turn the timer on again, Hold B.")
+game.splash("If the timer runs out, you lose a life")
 level = -1
 let mySprite = sprites.create(assets.image`Player 1`, SpriteKind.Player)
 controller.player1.moveSprite(mySprite, 150, 150)
