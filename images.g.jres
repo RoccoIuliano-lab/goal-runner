@@ -1,0 +1,17 @@
+{
+    "image2": {
+        "data": "hwQQABAAAAAA////////APAiIiIiIiIPLyIiIjIiIvIvMjMzMiMi8i8jIiIyMyLyLyMiIjIzI/IvMjMzMjMj8i8iIiIyMyvyLyIiIjKzK/IvMjMzMrMr8i8jIiIysyvyLyMiIjKzK/IvMjMzMrMi8i8iIiIyIiLy8CIiIiIiIg8A////////AA==",
+        "mimeType": "image/x-mkcd-f4",
+        "displayName": "Player 2"
+    },
+    "image1": {
+        "data": "hwQQABAAAAAA////////APCIiIiIiIgPj4iIiJiIiPiPmJmZmImI+I+JiIiYmYj4j4mIiJiZifiPmJmZmJmJ+I+IiIiYmYL4j4iIiJgpgviPmJmZmCmC+I+JiIiYKYL4j4mIiJgpiPiPmJmZmImI+I+IiIiYiIj48IiIiIiIiA8A////////AA==",
+        "mimeType": "image/x-mkcd-f4",
+        "displayName": "Player 1"
+    },
+    "*": {
+        "mimeType": "image/x-mkcd-f4",
+        "dataEncoding": "base64",
+        "namespace": "myImages"
+    }
+}
