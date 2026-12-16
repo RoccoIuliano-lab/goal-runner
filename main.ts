@@ -1,65 +1,61 @@
 namespace SpriteKind {
     export const Heart = SpriteKind.create()
 }
-
-info.onScore(400, function on_on_score() {
+info.onScore(400, function () {
     info.setLife(5)
     game.splash("LEVEL 4", "GOOD JOB!")
     pizza.setScale(0.5, ScaleAnchor.Middle)
 })
-controller.player4.onEvent(ControllerEvent.Connected, function on_player4_connected() {
-    
+controller.player4.onEvent(ControllerEvent.Connected, function () {
     mySprite4 = sprites.create(img`
-            . . f f f f f f f f f f f f . .
-            . f b b b b b b b b b b b b f .
-            f b b b c c b b b b c c b b b f
-            f b b c b b c b b c b b c b b f
-            f b b c b b c b b c b b c b b f
-            f b b c b b c b b c b b c b b f
-            f b b c b b c b b c b b c b b f
-            f b b c b b c b b c b b c b b f
-            f b b b b b b b b b b b b b b f
-            f b c c c c c c c c c c c c b f
-            f b b c c c c c c c c c c b b f
-            f b b b c c c c a a a a b b b f
-            f b b b b c c a a a a b b b b f
-            f b b b b b b b b b b b b b b f
-            . f b b b b b b b b b b b b f .
-            . . f f f f f f f f f f f f . .
-            `, SpriteKind.Player)
+        . . f f f f f f f f f f f f . . 
+        . f b b b b b b b b b b b b f . 
+        f b b b c c b b b b c c b b b f 
+        f b b c b b c b b c b b c b b f 
+        f b b c b b c b b c b b c b b f 
+        f b b c b b c b b c b b c b b f 
+        f b b c b b c b b c b b c b b f 
+        f b b c b b c b b c b b c b b f 
+        f b b b b b b b b b b b b b b f 
+        f b c c c c c c c c c c c c b f 
+        f b b c c c c c c c c c c b b f 
+        f b b b c c c c a a a a b b b f 
+        f b b b b c c a a a a b b b b f 
+        f b b b b b b b b b b b b b b f 
+        . f b b b b b b b b b b b b f . 
+        . . f f f f f f f f f f f f . . 
+        `, SpriteKind.Player)
     controller.player4.moveSprite(mySprite4)
     mySprite4.setStayInScreen(true)
 })
-info.onScore(300, function on_on_score2() {
-    
+info.onScore(300, function () {
     info.setLife(5)
     level = 3
     game.splash("LEVEL 3", "GOOD JOB!")
 })
-controller.player3.onEvent(ControllerEvent.Connected, function on_player3_connected() {
-    
+controller.player3.onEvent(ControllerEvent.Connected, function () {
     mySprite3 = sprites.create(img`
-            . . f f f f f f f f f f f f . .
-            . f 6 6 6 6 6 6 6 6 6 6 6 6 f .
-            f 6 6 6 7 7 6 6 6 6 7 7 6 6 6 f
-            f 6 6 7 6 6 7 6 6 7 6 6 7 6 6 f
-            f 6 6 7 6 6 7 6 6 7 6 6 7 6 6 f
-            f 6 6 7 6 6 7 6 6 7 6 6 7 6 6 f
-            f 6 6 7 6 6 7 6 6 7 6 6 7 6 6 f
-            f 6 6 7 6 6 7 6 6 7 6 6 7 6 6 f
-            f 6 6 6 6 6 6 6 6 6 6 6 6 6 6 f
-            f 6 7 7 7 7 7 7 7 7 7 7 7 7 6 f
-            f 6 6 7 7 7 7 7 7 7 7 7 7 6 6 f
-            f 6 6 6 7 7 7 7 9 9 9 9 6 6 6 f
-            f 6 6 6 6 7 7 9 9 9 9 6 6 6 6 f
-            f 6 6 6 6 6 6 6 6 6 6 6 6 6 6 f
-            . f 6 6 6 6 6 6 6 6 6 6 6 6 f .
-            . . f f f f f f f f f f f f . .
-            `, SpriteKind.Player)
+        . . f f f f f f f f f f f f . . 
+        . f 6 6 6 6 6 6 6 6 6 6 6 6 f . 
+        f 6 6 6 7 7 6 6 6 6 7 7 6 6 6 f 
+        f 6 6 7 6 6 7 6 6 7 6 6 7 6 6 f 
+        f 6 6 7 6 6 7 6 6 7 6 6 7 6 6 f 
+        f 6 6 7 6 6 7 6 6 7 6 6 7 6 6 f 
+        f 6 6 7 6 6 7 6 6 7 6 6 7 6 6 f 
+        f 6 6 7 6 6 7 6 6 7 6 6 7 6 6 f 
+        f 6 6 6 6 6 6 6 6 6 6 6 6 6 6 f 
+        f 6 7 7 7 7 7 7 7 7 7 7 7 7 6 f 
+        f 6 6 7 7 7 7 7 7 7 7 7 7 6 6 f 
+        f 6 6 6 7 7 7 7 9 9 9 9 6 6 6 f 
+        f 6 6 6 6 7 7 9 9 9 9 6 6 6 6 f 
+        f 6 6 6 6 6 6 6 6 6 6 6 6 6 6 f 
+        . f 6 6 6 6 6 6 6 6 6 6 6 6 f . 
+        . . f f f f f f f f f f f f . . 
+        `, SpriteKind.Player)
     controller.player3.moveSprite(mySprite3)
     mySprite3.setStayInScreen(true)
 })
-info.onCountdownEnd(function on_countdown_end() {
+info.onCountdownEnd(function () {
     info.changeLifeBy(-1)
     if (level == 0) {
         info.startCountdown(3.5)
@@ -70,21 +66,17 @@ info.onCountdownEnd(function on_countdown_end() {
     } else if (level == 3) {
         info.startCountdown(2)
     }
-    
 })
-info.onScore(10, function on_on_score3() {
-    
+info.onScore(10, function () {
     info.startCountdown(3.5)
     level += 1
 })
-info.onScore(100, function on_on_score4() {
-    
+info.onScore(100, function () {
     info.setLife(5)
     level = 1
     game.splash("LEVEL 1", "GOOD JOB!")
 })
-controller.B.onEvent(ControllerButtonEvent.Repeated, function on_b_repeated() {
-    
+controller.B.onEvent(ControllerButtonEvent.Repeated, function () {
     cheat_code = 0
     if (level == 0) {
         info.startCountdown(3.5)
@@ -95,19 +87,16 @@ controller.B.onEvent(ControllerButtonEvent.Repeated, function on_b_repeated() {
     } else if (level == 3) {
         info.startCountdown(2)
     }
-    
 })
-controller.A.onEvent(ControllerButtonEvent.Repeated, function on_a_repeated() {
-    
+controller.A.onEvent(ControllerButtonEvent.Repeated, function () {
     cheat_code = 1
 })
-info.onScore(200, function on_on_score5() {
-    
+info.onScore(200, function () {
     info.setLife(5)
     level = 2
     game.splash("LEVEL 2", "GOOD JOB!")
 })
-sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function on_on_overlap(sprite: Sprite, otherSprite: Sprite) {
+sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {
     info.changeScoreBy(1)
     pizza.setPosition(randint(0, scene.screenWidth()), randint(0, scene.screenHeight()))
     if (level == 0) {
@@ -119,26 +108,20 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function on_on_overlap(spr
     } else if (level == 3) {
         info.startCountdown(2)
     }
-    
 })
-controller.player2.onEvent(ControllerEvent.Connected, function on_player2_connected() {
-    
-    mySprite2 = sprites.create(assets.image`
-        Player 2
-        `, SpriteKind.Player)
+controller.player2.onEvent(ControllerEvent.Connected, function () {
+    mySprite2 = sprites.create(assets.image`Player 2`, SpriteKind.Player)
     controller.player2.moveSprite(mySprite2, 150, 150)
     mySprite2.setStayInScreen(true)
 })
-let mySprite2 : Sprite = null
+let mySprite2: Sprite = null
 let cheat_code = 0
-let mySprite3 : Sprite = null
-let mySprite4 : Sprite = null
-let pizza : Sprite = null
+let mySprite3: Sprite = null
+let mySprite4: Sprite = null
+let pizza: Sprite = null
 let level = 0
 level = -1
-let mySprite = sprites.create(assets.image`
-    Player 1
-    `, SpriteKind.Player)
+let mySprite = sprites.create(assets.image`Player 1`, SpriteKind.Player)
 controller.player1.moveSprite(mySprite, 150, 150)
 mySprite.setStayInScreen(true)
 info.setLife(5)
@@ -266,29 +249,28 @@ scene.setBackgroundImage(img`
     1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
     `)
 pizza = sprites.create(img`
-        2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-        2 4 4 4 4 4 4 4 4 4 4 4 4 4 4 2
-        2 4 5 5 5 5 5 5 5 5 5 5 5 5 4 2
-        2 4 5 7 f 7 7 7 7 7 7 7 7 5 4 2
-        2 4 5 f f 9 9 9 9 9 9 9 7 5 4 2
-        2 4 f 7 f 6 6 6 6 6 6 f 7 5 4 2
-        2 f 5 7 f 6 8 8 8 8 6 f 7 5 4 2
-        2 4 5 7 f 6 8 a a 8 6 f 7 5 4 2
-        2 4 5 7 f 6 8 a f f f f f f f 2
-        2 4 5 7 f 6 8 8 8 8 6 f 7 5 4 2
-        2 4 5 7 f 6 6 6 6 6 6 f 7 5 4 2
-        2 4 5 7 f 9 9 9 9 9 9 f 7 5 4 2
-        2 f f f f f f f 7 7 7 7 7 5 4 2
-        2 4 5 5 5 5 5 5 5 5 5 5 5 5 4 2
-        2 4 4 4 4 4 4 4 4 4 4 4 4 4 4 2
-        2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-        `, SpriteKind.Food)
+    2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
+    2 4 4 4 4 4 4 4 4 4 4 4 4 4 4 2 
+    2 4 5 5 5 5 5 5 5 5 5 5 5 5 4 2 
+    2 4 5 7 f 7 7 7 7 7 7 7 7 5 4 2 
+    2 4 5 f f 9 9 9 9 9 9 9 7 5 4 2 
+    2 4 f 7 f 6 6 6 6 6 6 f 7 5 4 2 
+    2 f 5 7 f 6 8 8 8 8 6 f 7 5 4 2 
+    2 4 5 7 f 6 8 a a 8 6 f 7 5 4 2 
+    2 4 5 7 f 6 8 a f f f f f f f 2 
+    2 4 5 7 f 6 8 8 8 8 6 f 7 5 4 2 
+    2 4 5 7 f 6 6 6 6 6 6 f 7 5 4 2 
+    2 4 5 7 f 9 9 9 9 9 9 f 7 5 4 2 
+    2 f f f f f f f 7 7 7 7 7 5 4 2 
+    2 4 5 5 5 5 5 5 5 5 5 5 5 5 4 2 
+    2 4 4 4 4 4 4 4 4 4 4 4 4 4 4 2 
+    2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
+    `, SpriteKind.Food)
 pizza.setBounceOnWall(true)
 pizza.setPosition(randint(0, scene.screenWidth()), randint(0, scene.screenHeight()))
 effects.blizzard.startScreenEffect()
-forever(function on_forever() {
+forever(function () {
     if (cheat_code == 1) {
         info.stopCountdown()
     }
-    
 })
